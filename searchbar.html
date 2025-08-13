@@ -79,7 +79,7 @@
         <div class="input-con">
           <input
             type="text"
-            placeholder="Search..... "
+            placeholder="Search Food or Price..... "
             oninput="filterList()"
             id="search"
           />
@@ -107,6 +107,7 @@
     { name: "Grilled Chicken", price: 3500 },
     { name: "Beans & Plantain", price: 1500 },
     { name: "Spaghetti", price: 1200 },
+    { name: "Chicken Pasta", price: 2500 },
   ];
 
   let foodList = document.querySelector(".foodList");
@@ -120,14 +121,18 @@
   displayList(foodItems);
 
   function filterList() {
-    let search = document.getElementById("search").value.toLowerCase();
+    let search = document.getElementById("search").value.toLowerCase().trim();
     console.log(search);
 
     let filteredItems = foodItems.filter(function (food) {
-      return food.name.toLowerCase().includes(search) || food.price.toString().includes(search) ;
+      return food.name.toLowerCase().includes(search) || food.price.toString().startsWith(search);
     });
+    if (filteredItems.length === 0) {
+      foodList.innerHTML = `<p> Product does not exist </p>`;
+    }else{
+      displayList(filteredItems)
+    }
     console.log(filteredItems);
-    displayList(filteredItems);
   } 
   // document.getElementById("search").addEventListener("input", filterList);
 </script>
